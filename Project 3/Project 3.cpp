@@ -1,20 +1,31 @@
-// Project 3.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
-
+// This program calculates the amount of ingredients needed to make a specified number of cookies
 #include <iostream>
+#include <iomanip>  // for setprecision
+using namespace std;
 
-int main()
-{
-    std::cout << "Hello World!\n";
+int main() {
+    // Ingredient amounts for 48 cookies
+    const double sugarPerCookie = 1.5 / 48.0;
+    const double butterPerCookie = 1.0 / 48.0;
+    const double flourPerCookie = 2.75 / 48.0;
+
+    double numCookiesWanted;
+    double sugarNeeded, butterNeeded, flourNeeded;
+
+    // Ask the user how many cookies they want to make
+    cout << "How many cookies do you want to make? ";
+    cin >> numCookiesWanted;
+
+    sugarNeeded = sugarPerCookie * numCookiesWanted;
+    butterNeeded = butterPerCookie * numCookiesWanted;
+    flourNeeded = flourPerCookie * numCookiesWanted;
+
+    
+    cout << fixed << setprecision(2);
+    cout << "\nTo make " << numCookiesWanted << " cookies you will need:\n";
+    cout << sugarNeeded << " cups of sugar\n";
+    cout << butterNeeded << " cups of butter\n";
+    cout << flourNeeded << " cups of flour\n";
+
+    return 0;
 }
-
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
-
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
